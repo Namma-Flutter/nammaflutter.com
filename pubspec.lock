@@ -277,18 +277,18 @@ packages:
     dependency: "direct main"
     description:
       name: jaspr
-      sha256: f3d96e5048ec3530734e5d05088f8b6ff37214a77d6f5cfd812735874e5c89d8
+      sha256: c4e7459389fadb3f48ed7c2d5165b000ad93f4aaa08f86a490eaf5d3b652bb3e
       url: "https://pub.dev"
     source: hosted
-    version: "0.23.3"
+    version: "0.23.5"
   jaspr_builder:
     dependency: "direct dev"
     description:
       name: jaspr_builder
-      sha256: c8d36889cc8a40e65015dae5b56d3a0c144e842eb89bddab1121a532760b3b7b
+      sha256: "15f62fcd3a678dbf0cf68b38fa19b6258d4708b61bff2b8b1f0d6e8302770d41"
       url: "https://pub.dev"
     source: hosted
-    version: "0.23.3"
+    version: "0.23.5"
   jaspr_lints:
     dependency: "direct dev"
     description:

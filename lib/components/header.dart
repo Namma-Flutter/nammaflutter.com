@@ -5,6 +5,7 @@ import '../constants/theme.dart';
 import '../data/events.dart' as event_data;
 import 'namma_word.dart';
 
+@client
 class Header extends StatelessComponent {
   const Header({super.key});
 
@@ -20,9 +21,8 @@ class Header extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    final active = context.url;
-    final upcomingEvents = event_data.events.where((event) => event.type == event_data.EventType.upcoming).toList();
-    final upcomingEvent = upcomingEvents.isEmpty ? null : upcomingEvents.first;
+    final active = Uri.parse(context.url).path.replaceFirst(RegExp(r'/$'), '');
+    final upcomingEvent = event_data.calendarAt(DateTime.now()).upcoming.firstOrNull;
     final eventHref = upcomingEvent?.link ?? '/events';
     final eventUri = Uri.tryParse(eventHref);
     final isExternalEventLink =

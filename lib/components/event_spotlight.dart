@@ -10,9 +10,8 @@ class EventSpotlight extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    final upcoming = data.events.where((e) => e.type == data.EventType.upcoming).toList();
-    if (upcoming.isEmpty) return .fragment(const []);
-    final event = upcoming.first;
+    final event = data.calendarAt(DateTime.now()).upcoming.firstOrNull;
+    if (event == null) return .empty();
 
     return div(classes: 'spotlight-wrap', [
       div(classes: 'container', [
@@ -23,8 +22,7 @@ class EventSpotlight extends StatelessComponent {
           ]),
           h2(classes: 'spotlight-title', [.text(event.title)]),
           p(classes: 'spotlight-venue', [.text('📍 ${event.venue}')]),
-          if (event.description != null)
-            p(classes: 'spotlight-desc', [.text(event.description!)]),
+          if (event.description != null) p(classes: 'spotlight-desc', [.text(event.description!)]),
           div(classes: 'spotlight-cta', [
             Button.primary('Register →', event.link ?? '/events', external: event.link != null),
           ]),
@@ -48,8 +46,7 @@ class EventSpotlight extends StatelessComponent {
       color: Colors.white,
       backgroundColor: darkSurface,
       raw: {
-        'background-image':
-            'linear-gradient(135deg, rgba(1, 88, 155, 0.45) 0%, rgba(255, 107, 53, 0.25) 100%)',
+        'background-image': 'linear-gradient(135deg, rgba(1, 88, 155, 0.45) 0%, rgba(255, 107, 53, 0.25) 100%)',
         'box-shadow': '0 24px 60px rgba(10, 22, 40, 0.25)',
       },
     ),

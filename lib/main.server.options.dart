@@ -51,6 +51,7 @@ import 'package:nammaflutter/app.dart' as _app;
 ServerOptions get defaultServerOptions => ServerOptions(
   clientId: 'main.client.dart.js',
   clients: {
+    _header.Header: ClientTarget<_header.Header>('header'),
     _about.About: ClientTarget<_about.About>('about'),
     _apps.Apps: ClientTarget<_apps.Apps>('apps'),
     _contact.Contact: ClientTarget<_contact.Contact>('contact'),

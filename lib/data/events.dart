@@ -1,151 +1,185 @@
-enum EventType { past, upcoming }
-
 class EventItem {
   final String title;
-  final String date;
   final String venue;
-  final EventType type;
   final String? link;
   final String? description;
 
+  // Calendar dates and optional 24-hour times are in India Standard Time.
+  final String day;
+  final String? start;
+  final String? end;
+
   const EventItem({
     required this.title,
-    required this.date,
+    required this.day,
     required this.venue,
-    required this.type,
+    this.start,
+    this.end,
     this.link,
     this.description,
-  });
+  }) : assert((start == null) == (end == null));
+
+  int get year => int.parse(day.substring(0, 4));
+
+  String get date {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final d = DateTime.parse('${day}T00:00Z');
+    return '${d.day} ${months[d.month - 1]} $year';
+  }
+
+  DateTime get endsAt => DateTime.parse('${day}T${end ?? '24:00'}+05:30');
+}
+
+({List<EventItem> upcoming, List<EventItem> past}) calendarAt(DateTime now) {
+  final upcoming = <EventItem>[];
+  final past = <EventItem>[];
+  for (final event in events) {
+    (event.endsAt.isAfter(now) ? upcoming : past).add(event);
+  }
+  int compare(EventItem a, EventItem b) => '${a.day}T${a.start ?? ''}'.compareTo('${b.day}T${b.start ?? ''}');
+  upcoming.sort(compare);
+  past.sort((a, b) => compare(b, a));
+  return (upcoming: upcoming, past: past);
 }
 
 const events = <EventItem>[
   EventItem(
-    title: 'Flutter South India 2026',
-    date: '10 Oct 2026',
-    venue: 'SRM IST Ramapuram, Chennai',
-    type: EventType.upcoming,
-    link: 'https://southindia.nammaflutter.com/',
-    description:
-        'A community-led day for the people who learn, ship, teach, and care about Flutter and Dart. Tickets open 15 August 2026.',
+    title: 'NammaChennai NammaFlutter',
+    day: '2027-01-09',
+    start: '09:00',
+    end: '12:30',
+    venue: 'Talentship – TSI Technologies Private Limited, Chennai',
+    link: 'https://luma.com/dlrnljzx',
   ),
   EventItem(
-    title: 'Flutter Flakes Bangalore x NammaFlutter',
-    date: '11 Jul 2026',
+    title: 'Flutter South India 2026',
+    day: '2026-10-10',
+    venue: 'SRM IST Ramapuram, Chennai',
+    link: 'https://southindia.nammaflutter.com/',
+  ),
+  EventItem(
+    title: 'Namma Bangalore – Flutter South India Roadshow',
+    day: '2026-07-11',
     venue: 'UST, Bangalore',
-    type: EventType.past,
+    link: 'https://luma.com/04zoz5ie',
   ),
   EventItem(
     title: 'NammaFlutter x Flutter Kozhikode',
-    date: '6 Jun 2026',
+    day: '2026-06-06',
     venue: 'Kozhikode, Kerala',
-    type: EventType.past,
   ),
   EventItem(
-    title: '2nd Year Cotton Anniversary',
-    date: '9 May 2026',
-    venue: 'Comcast',
-    type: EventType.past,
+    title: 'Panju Anniversary (2nd Year Cotton Anniversary)',
+    day: '2026-05-09',
+    venue: 'Comcast India Engineering Center, Chennai',
+    link: 'https://luma.com/6tzjxenl',
   ),
   EventItem(
     title: 'FOSS United Coimbatore X Namma Flutter Meetup',
-    date: '28 Mar 2026',
+    day: '2026-03-28',
     venue: 'iamneo.ai, Coimbatore',
-    type: EventType.past,
+    link: 'https://fossunited.org/c/coimbatore/mar-26',
   ),
   EventItem(
     title: 'Oru Pudi ?',
-    date: '31 Jan 2026',
+    day: '2026-01-31',
     venue: 'Ocean Academy, Puducherry',
-    type: EventType.past,
+    link: 'https://luma.com/4tmk72lu',
   ),
   EventItem(
     title: 'Flutter Devcon',
-    date: '20 Dec 2025',
+    day: '2025-12-20',
     venue: 'PayPal India Development Center',
-    type: EventType.past,
+    link: 'https://luma.com/l2jkniyz',
   ),
   EventItem(
     title: 'Indie App Development with Flutter',
-    date: '20 Sept 2025',
+    day: '2025-09-20',
     venue: 'Sciflare Technologies',
-    type: EventType.past,
+    link: 'https://luma.com/1btwdsla',
   ),
   EventItem(
     title: 'FOSS X Namma Flutter Madurai Meetup',
-    date: '23 Aug 2025',
+    day: '2025-08-23',
     venue: 'Dot Com Infoway',
-    type: EventType.past,
+    link: 'https://luma.com/pw5sh8wn',
   ),
   EventItem(
     title: 'July Meetup (Singapengal in Flutter)',
-    date: '26 Jul 2025',
+    day: '2025-07-26',
     venue: 'Mako IT Lab',
-    type: EventType.past,
+    link: 'https://luma.com/pe978u26',
   ),
   EventItem(
     title: 'June Meetup',
-    date: '21 Jun 2025',
+    day: '2025-06-21',
     venue: 'M2P Fintech',
-    type: EventType.past,
+    link: 'https://luma.com/qoqchmc7',
   ),
   EventItem(
     title: '1st year Paper Anniversary powered by Zoho Apptics',
-    date: '26 Apr 2025',
+    day: '2025-04-26',
     venue: 'Entrans Technologies Private Limited',
-    type: EventType.past,
+    link: 'https://luma.com/8v6t725c',
   ),
   EventItem(
     title: 'Namma Flutter Annual Beginner Flutter Workshop',
-    date: '15 Feb 2025',
-    venue: 'Chennai',
-    type: EventType.past,
+    day: '2025-02-15',
+    venue: 'Google Meet',
+    link: 'https://luma.com/a2cdkj17',
   ),
   EventItem(
     title: 'Mini Hackathon',
-    date: '21 Dec 2024',
+    day: '2024-12-21',
     venue: 'Thiran Technologies Private Limited',
-    type: EventType.past,
+    link: 'https://luma.com/ogxhmozh',
   ),
   EventItem(
     title: 'November Meetup',
-    date: '9 Nov 2024',
+    day: '2024-11-09',
     venue: 'Ticel Bio Park Phase 2',
-    type: EventType.past,
+    link: 'https://luma.com/2ll669yb',
   ),
   EventItem(
     title: 'Namma Flutter Dev-con',
-    date: '28 Sept 2024',
+    day: '2024-09-28',
     venue: 'Freshworks',
-    type: EventType.past,
+    link: 'https://luma.com/a7vjcc49',
   ),
   EventItem(
     title: 'August Online Meetup',
-    date: '24 Aug 2024',
-    venue: 'Online',
-    type: EventType.past,
+    day: '2024-08-24',
+    venue: 'Google Meet',
+    link: 'https://luma.com/8m3jfxrl',
   ),
   EventItem(
     title: 'Namma Flutter - July Meetup',
-    date: '27 Jul 2024',
+    day: '2024-07-27',
     venue: 'Pickyourtrail Capital Towers, Teynampet, Chennai',
-    type: EventType.past,
+    link: 'https://luma.com/rzdabsla',
   ),
   EventItem(
     title: 'Code Sapiens Summer of Code X NammaFlutter',
-    date: '7 Jul 2024',
+    day: '2024-07-07',
     venue: 'Online',
-    type: EventType.past,
+    link: 'https://luma.com/e9s4hcr8',
   ),
   EventItem(
     title: 'Flutter Chennai - June Meetup',
-    date: '15 Jun 2024',
+    day: '2024-06-15',
     venue: 'Thiran Technologies Private Limited',
-    type: EventType.past,
+    link: 'https://luma.com/41thv62w',
   ),
   EventItem(
     title: 'Flutter Beginner Session',
-    date: '30 Apr 2024',
-    venue: 'Gmeet',
-    type: EventType.past,
+    day: '2024-04-30',
+    venue: 'Google Meet',
+    link: 'https://luma.com/976k7us4',
+  ),
+  EventItem(
+    title: 'Flutter Introduction Session',
+    day: '2024-03-10',
+    venue: 'Google Meet',
+    link: 'https://luma.com/t7f6ggml',
   ),
 ];

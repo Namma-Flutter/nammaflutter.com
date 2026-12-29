@@ -48,7 +48,7 @@ const events = <EventItem>[
     day: '2027-01-09',
     start: '09:00',
     end: '12:30',
-    venue: 'Talentship – TSI Technologies Private Limited, Chennai',
+    venue: 'Talentship - TSI Technologies Private Limited, Chennai',
     link: 'https://luma.com/dlrnljzx',
   ),
   EventItem(
@@ -58,7 +58,7 @@ const events = <EventItem>[
     link: 'https://southindia.nammaflutter.com/',
   ),
   EventItem(
-    title: 'Namma Bangalore – Flutter South India Roadshow',
+    title: 'Namma Bangalore - Flutter South India Roadshow',
     day: '2026-07-11',
     venue: 'UST, Bangalore',
     link: 'https://luma.com/04zoz5ie',

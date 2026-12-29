@@ -1,11 +1,9 @@
 import 'package:jaspr/dom.dart' hide events;
 import 'package:jaspr/jaspr.dart';
 
-import '../components/button.dart';
 import '../components/section.dart';
 import '../constants/theme.dart';
 import '../data/events.dart';
-import '../data/socials.dart';
 
 @client
 class Events extends StatelessComponent {
@@ -24,7 +22,6 @@ class Events extends StatelessComponent {
       title: 'From meetups to conferences.',
       subtitle: 'A growing calendar of Namma Flutter events, in Chennai and beyond.',
       child: .fragment([
-        const Button.secondary('Follow on Luma', SocialLinks.luma, external: true),
         if (calendar.upcoming.isNotEmpty) ...[
           h3(classes: 'events-group-heading', [.text('Upcoming')]),
           div(classes: 'events-list', [
@@ -42,20 +39,21 @@ class Events extends StatelessComponent {
   }
 
   static Component _eventCard(EventItem e, {required bool upcoming}) {
-    return div(classes: 'event-card', [
+    final content = <Component>[
       div(classes: 'event-date', [
         .text(e.date),
-        if (e.start != null) div([.text('${e.start}–${e.end} IST')]),
+        if (e.start != null) div([.text('${e.start} to ${e.end} IST')]),
       ]),
       div(classes: 'event-info', [
-        h4(classes: 'event-title', [
-          if (!upcoming && e.link != null) a(href: e.link!, [.text('${e.title} ↗')]) else .text(e.title),
-        ]),
+        h4(classes: 'event-title', [.text(e.title)]),
         p(classes: 'event-venue', [.text(e.venue)]),
         if (e.description != null) p(classes: 'event-desc', [.text(e.description!)]),
-        if (upcoming && e.link != null) div([Button.primary('Register →', e.link!, external: true)]),
+        if (upcoming && e.link != null) span(classes: 'event-register', [.text('Register')]),
       ]),
-    ]);
+    ];
+    final link = e.link;
+    if (link == null) return div(classes: 'event-card', content);
+    return a(href: link, classes: 'event-card', content);
   }
 
   @css
@@ -93,7 +91,9 @@ class Events extends StatelessComponent {
       ),
     ),
     css('.event-title').styles(color: textColor, fontSize: 1.05.rem, fontWeight: .w700),
-    css('.event-title a:hover').styles(
+    css('a.event-card').styles(textDecoration: TextDecoration(line: .none)),
+    css('.event-register').styles(color: primaryColor, fontWeight: .w600),
+    css('a.event-card:is(:hover, :focus-visible) .event-title').styles(
       color: primaryColor,
       textDecoration: TextDecoration(line: .underline),
     ),

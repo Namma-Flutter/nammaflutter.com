@@ -24,7 +24,7 @@ class EventSpotlight extends StatelessComponent {
           p(classes: 'spotlight-venue', [.text('📍 ${event.venue}')]),
           if (event.description != null) p(classes: 'spotlight-desc', [.text(event.description!)]),
           div(classes: 'spotlight-cta', [
-            Button.primary('Register →', event.link ?? '/events', external: event.link != null),
+            Button.primary('Register', event.link ?? '/events', external: event.link != null),
           ]),
         ]),
       ]),

@@ -123,7 +123,7 @@ class SponsorsGrid extends StatelessComponent {
       raw: {'opacity': '0.5'},
     ),
 
-    // Asymmetric placement — leaves a hole in the middle for the centered content
+    // Asymmetric placement leaves a hole in the middle for the centered content
     css('.sponsor-slot-0').styles(raw: {'grid-column': '1', 'grid-row': '1'}),
     css('.sponsor-slot-1').styles(raw: {'grid-column': '2', 'grid-row': '1 / span 2'}),
     css('.sponsor-slot-2').styles(raw: {'grid-column': '5', 'grid-row': '1 / span 2'}),

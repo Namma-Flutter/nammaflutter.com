@@ -40,7 +40,7 @@ class Header extends StatelessComponent {
           [
             span(classes: 'event-announcement-title', [.text(upcomingEvent.title)]),
             span(classes: 'event-announcement-details', [.text('${upcomingEvent.date} · ${upcomingEvent.venue}')]),
-            span(classes: 'event-announcement-cta', [.text('Explore the event  →')]),
+            span(classes: 'event-announcement-cta', [.text('Explore the event')]),
           ],
         ),
       div(classes: 'header-inner container', [

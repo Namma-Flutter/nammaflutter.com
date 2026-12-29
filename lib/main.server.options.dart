@@ -18,7 +18,6 @@ import 'package:nammaflutter/components/podcast_strip.dart' as _podcast_strip;
 import 'package:nammaflutter/components/program_showcase.dart'
     as _program_showcase;
 import 'package:nammaflutter/components/section.dart' as _section;
-import 'package:nammaflutter/components/sponsors_grid.dart' as _sponsors_grid;
 import 'package:nammaflutter/components/stats_strip.dart' as _stats_strip;
 import 'package:nammaflutter/constants/theme.dart' as _theme;
 import 'package:nammaflutter/pages/about.dart' as _about;
@@ -80,7 +79,6 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._podcast_strip.PodcastStrip.styles,
     ..._program_showcase.ProgramShowcase.styles,
     ..._section.Section.styles,
-    ..._sponsors_grid.SponsorsGrid.styles,
     ..._stats_strip.StatsStrip.styles,
     ..._about.About.styles,
     ..._apps.Apps.styles,

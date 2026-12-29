@@ -11,43 +11,49 @@ class Events extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    final upcoming = events.where((e) => e.type == EventType.upcoming).toList();
-    final past = events.where((e) => e.type == EventType.past).toList();
+    final calendar = calendarAt(DateTime.now());
+    final byYear = <int, List<EventItem>>{};
+    for (final event in calendar.past) {
+      (byYear[event.year] ??= []).add(event);
+    }
 
     return Section(
       eyebrow: 'Events',
       title: 'From meetups to conferences.',
       subtitle: 'A growing calendar of Namma Flutter events, in Chennai and beyond.',
       child: .fragment([
-        if (upcoming.isNotEmpty) ...[
+        if (calendar.upcoming.isNotEmpty) ...[
           h3(classes: 'events-group-heading', [.text('Upcoming')]),
           div(classes: 'events-list', [
-            for (final e in upcoming) _eventCard(e),
+            for (final e in calendar.upcoming) _eventCard(e, upcoming: true),
           ]),
         ],
-        h3(classes: 'events-group-heading events-group-heading-past', [.text('Past Events')]),
-        div(classes: 'events-list', [
-          for (final e in past) _eventCard(e),
-        ]),
+        for (final group in byYear.entries) ...[
+          h3(classes: 'events-group-heading events-group-heading-past', [.text('Past Events · ${group.key}')]),
+          div(classes: 'events-list event-timeline', [
+            for (final e in group.value) _eventCard(e, upcoming: false),
+          ]),
+        ],
       ]),
     );
   }
 
-  static Component _eventCard(EventItem e) {
-    return div(classes: 'event-card', [
-      div(classes: 'event-date', [.text(e.date)]),
+  static Component _eventCard(EventItem e, {required bool upcoming}) {
+    final content = <Component>[
+      div(classes: 'event-date', [
+        .text(e.date),
+        if (e.start != null) div([.text('${e.start} to ${e.end} IST')]),
+      ]),
       div(classes: 'event-info', [
-        div(classes: 'event-header', [
-          h4(classes: 'event-title', [.text(e.title)]),
-          span(
-            classes: e.type == EventType.upcoming ? 'event-badge event-badge-upcoming' : 'event-badge event-badge-past',
-            [.text(e.type == EventType.upcoming ? 'Upcoming' : 'Past')],
-          ),
-        ]),
+        h4(classes: 'event-title', [.text(e.title)]),
         p(classes: 'event-venue', [.text(e.venue)]),
         if (e.description != null) p(classes: 'event-desc', [.text(e.description!)]),
+        if (upcoming && e.link != null) span(classes: 'event-register', [.text('Register')]),
       ]),
-    ]);
+    ];
+    final link = e.link;
+    if (link == null) return div(classes: 'event-card', content);
+    return a(href: link, classes: 'event-card', content);
   }
 
   @css
@@ -71,29 +77,26 @@ class Events extends StatelessComponent {
       backgroundColor: surfaceColor,
     ),
     css('.event-date').styles(
-      minWidth: 100.px,
+      minWidth: 132.px,
       padding: .only(top: 2.px),
       color: primaryColor,
       fontSize: 0.9.rem,
       fontWeight: .w600,
     ),
     css('.event-info').styles(display: .flex, flexDirection: .column, gap: .all(6.px), flex: .grow(1)),
-    css('.event-header').styles(
-      display: .flex,
-      flexDirection: .row,
-      flexWrap: .wrap,
-      alignItems: .center,
-      gap: .all(10.px),
+    css('.event-timeline').styles(
+      padding: .only(left: 20.px),
+      border: .only(
+        left: BorderSide.solid(color: borderColor, width: 2.px),
+      ),
     ),
     css('.event-title').styles(color: textColor, fontSize: 1.05.rem, fontWeight: .w700),
-    css('.event-badge').styles(
-      padding: .symmetric(vertical: 3.px, horizontal: 10.px),
-      radius: .all(.circular(999.px)),
-      fontSize: 0.75.rem,
-      fontWeight: .w600,
+    css('a.event-card').styles(textDecoration: TextDecoration(line: .none)),
+    css('.event-register').styles(color: primaryColor, fontWeight: .w600),
+    css('a.event-card:is(:hover, :focus-visible) .event-title').styles(
+      color: primaryColor,
+      textDecoration: TextDecoration(line: .underline),
     ),
-    css('.event-badge-upcoming').styles(color: primaryColor, backgroundColor: Color('#E8F2FB')),
-    css('.event-badge-past').styles(color: mutedTextColor, backgroundColor: surfaceMuted),
     css('.event-venue').styles(color: mutedTextColor, fontSize: 0.9.rem),
     css('.event-desc').styles(color: mutedTextColor, fontSize: 0.9.rem),
     css.media(MediaQuery.screen(maxWidth: 600.px), [

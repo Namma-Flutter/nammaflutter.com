@@ -214,7 +214,7 @@ class ProgramDetail extends StatelessComponent {
     ]),
 
     // ── Detail-page chips share base styles with programs.dart ────────
-    // (No need to redeclare — `.chip` is already defined globally there.)
+    // (No need to redeclare, `.chip` is already defined globally there.)
   ];
 }
 

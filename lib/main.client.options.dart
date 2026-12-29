@@ -6,6 +6,7 @@
 
 import 'package:jaspr/client.dart';
 
+import 'package:nammaflutter/components/header.dart' deferred as _header;
 import 'package:nammaflutter/pages/about.dart' deferred as _about;
 import 'package:nammaflutter/pages/apps.dart' deferred as _apps;
 import 'package:nammaflutter/pages/contact.dart' deferred as _contact;
@@ -35,6 +36,10 @@ import 'package:nammaflutter/pages/team.dart' deferred as _team;
 /// ```
 ClientOptions get defaultClientOptions => ClientOptions(
   clients: {
+    'header': ClientLoader(
+      (p) => _header.Header(),
+      loader: _header.loadLibrary,
+    ),
     'about': ClientLoader((p) => _about.About(), loader: _about.loadLibrary),
     'apps': ClientLoader((p) => _apps.Apps(), loader: _apps.loadLibrary),
     'contact': ClientLoader(

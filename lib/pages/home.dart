@@ -7,7 +7,6 @@ import '../components/hero.dart';
 import '../components/namma_word.dart';
 import '../components/podcast_strip.dart';
 import '../components/program_showcase.dart';
-import '../components/sponsors_grid.dart';
 import '../components/stats_strip.dart';
 import '../data/socials.dart';
 
@@ -27,14 +26,12 @@ class Home extends StatelessComponent {
         primaryHref: SocialLinks.telegram,
         primaryExternal: true,
         secondaryLabel: 'View Events',
-        secondaryHref: SocialLinks.luma,
-        secondaryExternal: true,
+        secondaryHref: '/events',
       ),
       const StatsStrip(),
       const ProgramShowcase(),
       const AppsShowcase(),
       const CollegeTicker(),
-      const SponsorsGrid(),
       const PodcastStrip(),
       CtaBand(
         headline: [
